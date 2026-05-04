@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ team.name }}</title>
+</head>
+<body>
+
+    <h1>{{ team.name }}</h1>
+
+    <!-- Escudo -->
+    {% if team.shield %}
+        <img src="{{ team.shield.url }}" alt="Escudo" width="150">
+    {% endif %}
+
+    <!-- Imagen del equipo -->
+    {% if team.team %}
+        <img src="{{ team.team.url }}" alt="Equipo" width="300">
+    {% endif %}
+
+    <p><strong>Fecha de creación:</strong> {{ team.pub_date|date:"d/m/Y" }}</p>
+
+    <hr>
+
+    <h2>Jugadores</h2>
+
+    {% for player in team.get_players.all %}
+        <div style="margin-bottom: 20px;">
+
+            <h3>
+                <a href="{% url 'player-detail' player.id %}">
+                    {{ player.first_name }} {{ player.last_name }}
+                </a>
+            </h3>
+
+            {% if player.photo %}
+                <img src="{{ player.photo.url }}" alt="{{ player.first_name }}" width="120">
+            {% endif %}
+
+        </div>
+    {% empty %}
+        <p>Este equipo no tiene jugadores.</p>
+    {% endfor %}
+
+    <hr>
+
+    <a href="{% url 'team-list' %}">← Volver a equipos</a>
+
+</body>
+</html>

@@ -1,1 +1,36 @@
-<h1> {{ object_list }} </h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipos</title>
+</head>
+<body>
+
+    <h1>Lista de Equipos</h1>
+
+    {% for team in object_list %}
+        <div style="margin-bottom: 30px; border-bottom: 1px solid #ccc;">
+
+            <h2>
+                <a href="{% url 'team-detail' team.id %}">
+                    {{ team.name }}
+                </a>
+            </h2>
+
+            <!-- Escudo -->
+            {% if team.shield %}
+                <img src="{{ team.shield.url }}" alt="{{ team.name }}" width="120">
+            {% endif %}
+
+            <!-- Imagen del equipo -->
+            {% if team.team %}
+                <img src="{{ team.team.url }}" alt="{{ team.name }}" width="200">
+            {% endif %}
+
+        </div>
+    {% empty %}
+        <p>No hay equipos registrados.</p>
+    {% endfor %}
+
+</body>
+</html>
